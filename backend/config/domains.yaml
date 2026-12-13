@@ -1,0 +1,3 @@
+# TODO(decision): define a documented, versioned domain-rating source and refresh policy.
+trusted: []  # TODO(decision)
+untrusted: []  # TODO(decision)

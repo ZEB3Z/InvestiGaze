@@ -1,0 +1,97 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "fixture-request-0001",
+  "created_at": "2026-12-13T05:00:00Z",
+  "input_type": "text",
+  "sanitized_text": "The city announced a temporary public advisory and asked residents to verify the details.",
+  "verdict": "needs_verification",
+  "abstain_reason": null,
+  "risk_score": 0.42,
+  "ai_likelihood": 0.61,
+  "attribution": {
+    "chatgpt": 0.2,
+    "claude": 0.1,
+    "gemini": 0.1,
+    "human": 0.4,
+    "unknown": 0.2,
+    "experimental": true
+  },
+  "modules": [
+    {
+      "module": "lexical",
+      "status": "ok",
+      "version": "fixture-0.1",
+      "is_stub": false,
+      "latency_ms": 2.5,
+      "signals": {
+        "lexical_deception": 0.42,
+        "scam_indicator_count": 0.0
+      },
+      "text_marks": [
+        {
+          "start": 55,
+          "end": 63,
+          "score": 0.42
+        }
+      ],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "FIXTURE ONLY: illustrative value, not a model result."
+      ],
+      "detail": null
+    },
+    {
+      "module": "stylometry",
+      "status": "ok",
+      "version": "fixture-0.1",
+      "is_stub": false,
+      "latency_ms": 4.1,
+      "signals": {
+        "stylometry_ai": 0.61
+      },
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": {
+        "chatgpt": 0.2,
+        "claude": 0.1,
+        "gemini": 0.1,
+        "human": 0.4,
+        "unknown": 0.2,
+        "experimental": true
+      },
+      "warnings": [
+        "FIXTURE ONLY: illustrative value, not a model result."
+      ],
+      "detail": null
+    }
+  ],
+  "text_marks": [
+    {
+      "start": 55,
+      "end": 63,
+      "score": 0.42
+    }
+  ],
+  "hotspots": [],
+  "sources": [],
+  "explanation": {
+    "summary": "Available fixture signals are inconclusive and require independent verification.",
+    "reasons": [
+      "Risk is not below the lower placeholder threshold."
+    ],
+    "next_steps": [
+      "Compare the claim with credible primary sources."
+    ],
+    "limitations": [
+      "This is fixture data only and does not represent a real analysis.",
+      "Outputs are advisory and do not prove fraud, falsity, or authorship."
+    ]
+  },
+  "warnings": [
+    "FIXTURE ONLY: all values are illustrative and are not detection results."
+  ],
+  "is_simulated": false
+}

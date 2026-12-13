@@ -1,0 +1,34 @@
+# Public-safe dataset manifest template.
+# Dataset identities, source URLs, licenses, counts, checksums, and subset
+# definitions are intentionally kept out of this public repository.
+# Keep the completed team manifest outside the repository or in the ignored
+# path data/private_manifest.yaml. Never place dataset records here.
+datasets:
+  - id: source_01
+    name: TODO # TODO(decision): record privately until approved for publication
+    url: TODO # TODO(decision): verify canonical source URL privately
+    license: TODO # TODO(decision): verify applicable license and permitted use
+    expected_count: TODO # TODO(decision): verify expected record count
+    sha256: TODO # TODO(decision): compute for the exact selected archive/subset
+    verified: false
+  - id: source_02
+    name: TODO
+    url: TODO
+    license: TODO
+    expected_count: TODO
+    sha256: TODO
+    verified: false
+  - id: source_03
+    name: TODO
+    url: TODO
+    license: TODO
+    expected_count: TODO
+    sha256: TODO
+    verified: false
+  - id: source_04
+    name: TODO
+    url: TODO
+    license: TODO
+    expected_count: TODO
+    sha256: TODO
+    verified: false

@@ -1,0 +1,1 @@
+Committed split manifests contain record IDs only. Generate split CSVs with backend.ml.splits.

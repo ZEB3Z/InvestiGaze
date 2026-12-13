@@ -1,0 +1,721 @@
+{
+  "components": {
+    "schemas": {
+      "AnalysisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "abstain_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abstain Reason"
+          },
+          "ai_likelihood": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Likelihood"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Attribution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contract_version": {
+            "default": "0.1.0",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          },
+          "hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "title": "Hotspots",
+            "type": "array"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/InputType"
+          },
+          "is_simulated": {
+            "title": "Is Simulated",
+            "type": "boolean"
+          },
+          "modules": {
+            "items": {
+              "$ref": "#/components/schemas/ModuleResult"
+            },
+            "title": "Modules",
+            "type": "array"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "risk_score": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Score"
+          },
+          "sanitized_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sanitized Text"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "text_marks": {
+            "items": {
+              "$ref": "#/components/schemas/TextMark"
+            },
+            "title": "Text Marks",
+            "type": "array"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "request_id",
+          "created_at",
+          "input_type",
+          "sanitized_text",
+          "verdict",
+          "abstain_reason",
+          "risk_score",
+          "attribution",
+          "modules",
+          "text_marks",
+          "hotspots",
+          "sources",
+          "explanation",
+          "warnings",
+          "is_simulated"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "Attribution": {
+        "additionalProperties": false,
+        "properties": {
+          "chatgpt": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Chatgpt",
+            "type": "number"
+          },
+          "claude": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Claude",
+            "type": "number"
+          },
+          "experimental": {
+            "const": true,
+            "default": true,
+            "title": "Experimental",
+            "type": "boolean"
+          },
+          "gemini": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Gemini",
+            "type": "number"
+          },
+          "human": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Human",
+            "type": "number"
+          },
+          "unknown": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Unknown",
+            "type": "number"
+          }
+        },
+        "required": [
+          "chatgpt",
+          "claude",
+          "gemini",
+          "human",
+          "unknown"
+        ],
+        "title": "Attribution",
+        "type": "object"
+      },
+      "Body_analyze_api_v1_analyze_post": {
+        "properties": {
+          "consent_external_fetch": {
+            "default": false,
+            "title": "Consent External Fetch",
+            "type": "boolean"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "format": "binary",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File"
+          },
+          "input_type": {
+            "title": "Input Type",
+            "type": "string"
+          },
+          "store_for_review": {
+            "default": false,
+            "title": "Store For Review",
+            "type": "boolean"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "input_type"
+        ],
+        "title": "Body_analyze_api_v1_analyze_post",
+        "type": "object"
+      },
+      "Explanation": {
+        "additionalProperties": false,
+        "properties": {
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Next Steps",
+            "type": "array"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "reasons",
+          "next_steps",
+          "limitations"
+        ],
+        "title": "Explanation",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Hotspot": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Height",
+            "type": "number"
+          },
+          "score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "width": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Width",
+            "type": "number"
+          },
+          "x": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "score"
+        ],
+        "title": "Hotspot",
+        "type": "object"
+      },
+      "InputType": {
+        "enum": [
+          "text",
+          "url",
+          "image",
+          "screenshot"
+        ],
+        "title": "InputType",
+        "type": "string"
+      },
+      "ModuleName": {
+        "enum": [
+          "lexical",
+          "stylometry",
+          "contextual",
+          "word_marks",
+          "attribution",
+          "image_forensics",
+          "consistency",
+          "retrieval"
+        ],
+        "title": "ModuleName",
+        "type": "string"
+      },
+      "ModuleResult": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Attribution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "hotspots": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "title": "Hotspots",
+            "type": "array"
+          },
+          "is_stub": {
+            "title": "Is Stub",
+            "type": "boolean"
+          },
+          "latency_ms": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "module": {
+            "$ref": "#/components/schemas/ModuleName"
+          },
+          "signals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/SignalName"
+            },
+            "title": "Signals",
+            "type": "object"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ModuleStatus"
+          },
+          "text_marks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TextMark"
+            },
+            "title": "Text Marks",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "module",
+          "status",
+          "version",
+          "is_stub"
+        ],
+        "title": "ModuleResult",
+        "type": "object"
+      },
+      "ModuleStatus": {
+        "enum": [
+          "ok",
+          "skipped",
+          "error"
+        ],
+        "title": "ModuleStatus",
+        "type": "string"
+      },
+      "SignalName": {
+        "enum": [
+          "lexical_deception",
+          "scam_indicator_count",
+          "stylometry_ai",
+          "stylometry_deception",
+          "contextual_ai",
+          "contextual_deception",
+          "mean_token_logprob",
+          "burstiness",
+          "image_tamper",
+          "clip_similarity"
+        ],
+        "title": "SignalName",
+        "type": "string"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "title": "Claim",
+            "type": "string"
+          },
+          "domain_rating": {
+            "enum": [
+              "trusted",
+              "untrusted",
+              "unlisted"
+            ],
+            "title": "Domain Rating",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "similarity": {
+            "title": "Similarity",
+            "type": "number"
+          },
+          "simulated": {
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "snippet": {
+            "title": "Snippet",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim",
+          "title",
+          "url",
+          "snippet",
+          "retrieved_at",
+          "similarity",
+          "domain_rating",
+          "simulated"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "TextMark": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "number"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "score"
+        ],
+        "title": "TextMark",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Verdict": {
+        "enum": [
+          "likely_authentic",
+          "needs_verification",
+          "likely_deceptive",
+          "abstain"
+        ],
+        "title": "Verdict",
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "description": "Local advisory screening prototype; all analysis components are foundation stubs.",
+    "title": "InvestiGaze Foundation API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/analyze": {
+      "post": {
+        "operationId": "analyze_api_v1_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_api_v1_analyze_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Analyze"
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Api V1 Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "operationId": "history_api_v1_history_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "title": "Response History Api V1 History Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "History"
+      }
+    }
+  }
+}

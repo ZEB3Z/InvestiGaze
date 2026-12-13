@@ -1,0 +1,162 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "fixture-module-failed-0001",
+  "created_at": "2026-12-13T05:00:00Z",
+  "input_type": "text",
+  "sanitized_text": "A sample public claim for exercising the InvestiGaze foundation contract.",
+  "verdict": "abstain",
+  "abstain_reason": "No risk signal is available.",
+  "risk_score": null,
+  "ai_likelihood": null,
+  "attribution": null,
+  "modules": [
+    {
+      "module": "lexical",
+      "status": "error",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "Module failed; input content was not recorded."
+      ],
+      "detail": "RuntimeError"
+    },
+    {
+      "module": "stylometry",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "contextual",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "word_marks",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "attribution",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "image_forensics",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "consistency",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    },
+    {
+      "module": "retrieval",
+      "status": "skipped",
+      "version": "0.1.0",
+      "is_stub": true,
+      "latency_ms": 0.01,
+      "signals": {},
+      "text_marks": [],
+      "hotspots": [],
+      "sources": [],
+      "attribution": null,
+      "warnings": [
+        "SIMULATED: analysis module is a foundation stub; no model has run."
+      ],
+      "detail": "Not implemented; no score was generated."
+    }
+  ],
+  "text_marks": [],
+  "hotspots": [],
+  "sources": [],
+  "explanation": {
+    "summary": "The prototype cannot produce an advisory risk assessment for this submission.",
+    "reasons": [
+      "No risk signal is available."
+    ],
+    "next_steps": [
+      "Provide supported text or an image with analyzable content."
+    ],
+    "limitations": [
+      "All current analysis modules and fusion are stubs; thresholds are placeholders, not validated.",
+      "Outputs are advisory and do not prove fraud, falsity, or authorship."
+    ]
+  },
+  "warnings": [
+    "SIMULATED: all foundation processing is stubbed."
+  ],
+  "is_simulated": true
+}

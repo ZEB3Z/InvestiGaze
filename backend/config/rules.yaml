@@ -1,0 +1,11 @@
+# Every value below is a PLACEHOLDER, NOT VALIDATED.
+# TODO(decision): calibration method and final operating thresholds.
+t_low: 0.35  # PLACEHOLDER, NOT VALIDATED
+
+t_high: 0.70  # PLACEHOLDER, NOT VALIDATED
+
+signal_fire: 0.50  # PLACEHOLDER, NOT VALIDATED
+
+scam_count_fire: 1  # PLACEHOLDER, NOT VALIDATED
+
+min_text_chars: 50  # PLACEHOLDER, NOT VALIDATED

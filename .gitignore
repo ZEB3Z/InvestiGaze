@@ -1,0 +1,84 @@
+# Python environments, caches, and build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Environment files: keep only the safe template in Git
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Credentials and private local configuration
+.secrets/
+secrets/
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+credentials.json
+**/credentials.json
+service-account*.json
+**/service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Node dependencies and generated frontend output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Local datasets, raw submissions, private manifests, and holdout data
+/data/*
+!/data/manifest.yaml
+!/data/ph_test/
+/data/ph_test/*
+!/data/ph_test/.gitkeep
+
+# Split assignments can reveal private record IDs or grouping information
+/splits/*
+!/splits/.gitkeep
+
+# Model files, generated artifacts, and evaluation outputs
+/artifacts/*
+!/artifacts/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.h5
+*.keras
+
+# Local databases, logs, temporary files, and uploads
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db-*
+*.log
+*.tmp
+*.bak
+/uploads/
+/tmp/
+
+# Editors and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
